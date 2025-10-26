@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crypto Video Summarizer</title>
+</head>
+<body>
+    <h1>Summarize a YouTube Video</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class=flashes>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if current_user.is_authenticated %}
+        <p>Welcome, {{ current_user.username }}! <a href="/logout">Logout</a></p>
+        <form action="/" method="post">
+            <label for="video_url">YouTube Video URL:</label>
+            <input type="url" id="video_url" name="video_url" required size="50">
+            <button type="submit">Summarize</button>
+        </form>
+        <hr>
+        <a href="/dashboard">Go to Dashboard</a>
+    {% else %}
+        <p><a href="/login">Login</a> or <a href="/register">Register</a> to summarize videos and manage subscriptions.</p>
+    {% endif %}
+</body>
+</html>

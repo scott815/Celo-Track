@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ video.title }}</title>
+</head>
+<body>
+    <h1>{{ video.title }}</h1>
+    <a href="https://www.youtube.com/watch?v={{ video.video_id }}" target="_blank">Watch on YouTube</a>
+    <hr>
+    <a href="/">Home</a> | <a href="/history">Back to History</a>
+    <hr>
+
+    <h2>Summary</h2>
+    <p>{{ video.summary }}</p>
+
+    <h2>Mentioned Cryptocurrencies</h2>
+    {% if video.mentioned_coins %}
+        <ul>
+            {% for coin in video.mentioned_coins %}
+                <li>{{ coin }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No cryptocurrencies were mentioned.</p>
+    {% endif %}
+</body>
+</html>

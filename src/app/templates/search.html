@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Videos</title>
+</head>
+<body>
+    <h1>Search Video Transcripts</h1>
+    <a href="/">Home</a> | <a href="/dashboard">Dashboard</a>
+    <hr>
+
+    <form action="/search" method="get">
+        <label for="query">Search Query:</label>
+        <input type="search" id="query" name="query" required value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <h2>Search Results</h2>
+    {% if results %}
+        <ul>
+            {% for video in results %}
+                <li>
+                    <strong>{{ video.title }}</strong> (<a href="https://www.youtube.com/watch?v={{ video.video_id }}" target="_blank">Watch</a>)
+                    <br>
+                    <em>Summary: {{ video.summary | truncate(150) }}</em>
+                    <br>
+                    <a href="{{ url_for('video_details', video_id=video.id) }}">View Full Details</a>
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% elif query %}
+        <p>No results found for "{{ query }}".</p>
+    {% else %}
+        <p>Enter a query to search for videos by transcript content.</p>
+    {% endif %}
+</body>
+</html>

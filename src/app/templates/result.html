@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Summary Result</title>
+</head>
+<body>
+    <h1>Video Summary</h1>
+    <a href="/">Process Another Video</a> | <a href="/dashboard">Dashboard</a>
+    <hr>
+
+    <h2>Summary</h2>
+    <p>{{ summary }}</p>
+
+    <h2>Mentioned Cryptocurrencies</h2>
+    {% if coins %}
+        <ul>
+            {% for coin in coins %}
+                <li>{{ coin }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No cryptocurrencies were mentioned in the video.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Your Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}!</p>
+    <a href="/">Home</a> | <a href="/logout">Logout</a>
+    <hr>
+
+    <h2>Your Subscriptions</h2>
+    <div id="subscription-list">
+        <!-- Subscriptions will be loaded here -->
+    </div>
+
+    <hr>
+
+    <h2>Add a New Subscription</h2>
+    <form id="add-subscription-form">
+        <label for="channel_url">YouTube Channel URL:</label>
+        <input type="url" id="channel_url" name="channel_url" required>
+        <button type="submit">Subscribe</button>
+    </form>
+
+    <script>
+        async function fetchSubscriptions() {
+            // Corrected API endpoint
+            const response = await fetch('/api/subscriptions');
+            const subs = await response.json();
+            const list = document.getElementById('subscription-list');
+            list.innerHTML = '';
+            if (subs.length === 0) {
+                list.innerHTML = '<p>You have no subscriptions.</p>';
+            } else {
+                const ul = document.createElement('ul');
+                subs.forEach(sub => {
+                    const li = document.createElement('li');
+                    li.textContent = `${sub.channel_name} (ID: ${sub.channel_id}) `;
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'Delete';
+                    deleteButton.onclick = () => deleteSubscription(sub.id);
+                    li.appendChild(deleteButton);
+                    ul.appendChild(li);
+                });
+                list.appendChild(ul);
+            }
+        }
+
+        async function deleteSubscription(subId) {
+            // Corrected API endpoint
+            await fetch(`/api/subscriptions/${subId}`, { method: 'DELETE' });
+            fetchSubscriptions(); // Refresh the list
+        }
+
+        document.getElementById('add-subscription-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const channelUrl = document.getElementById('channel_url').value;
+            // Corrected API endpoint
+            await fetch('/api/subscriptions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ channel_url: channelUrl })
+            });
+            fetchSubscriptions();
+            this.reset();
+        });
+
+        document.addEventListener('DOMContentLoaded', fetchSubscriptions);
+    </script>
+</body>
+</html>

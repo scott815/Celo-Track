@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentioned Tokens</title>
+</head>
+<body>
+    <h1>Mentioned Tokens</h1>
+    <a href="/">Home</a> | <a href="/dashboard">Dashboard</a>
+    <hr>
+
+    {% if coins %}
+        <ul>
+            {% for coin in coins %}
+                <li><a href="{{ url_for('token_details', coin_name=coin) }}">{{ coin }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No coins have been mentioned in any videos yet.</p>
+    {% endif %}
+</body>
+</html>

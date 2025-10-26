@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Details for {{ coin_name }}</title>
+</head>
+<body>
+    <h1>Mentions for {{ coin_name }}</h1>
+    <a href="{{ url_for('tokens') }}">Back to All Tokens</a>
+    <hr>
+
+    {% if mentions %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Video Title</th>
+                    <th>Publication Date</th>
+                    <th>Price (USD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mention in mentions %}
+                    <tr>
+                        <td><a href="{{ url_for('video_details', video_id=mention.video.id) }}">{{ mention.video.title }}</a></td>
+                        <td>{{ mention.video.published_at.strftime('%Y-%m-%d') }}</td>
+                        <td>${{ '%.2f'|format(mention.price_at_publication) if mention.price_at_publication else 'N/A' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No price data available for this token.</p>
+    {% endif %}
+</body>
+</html>
